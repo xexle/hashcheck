@@ -1,6 +1,8 @@
 # Interpreting matches
 
-[Home](../README.md) · [Русский](ru/response-codes.md) · [API](api.md)
+**English** · [简体中文](zh-CN/response-codes.md) · [Español](es/response-codes.md) · [Português](pt-BR/response-codes.md) · [Deutsch](de/response-codes.md) · [Français](fr/response-codes.md) · [Русский](ru/response-codes.md) · [한국어](ko/response-codes.md)
+
+[Home](../README.md) · [API](api.md)
 
 A lookup compares the SHA-256 of the exact bytes. The code identifies the source of a record.
 

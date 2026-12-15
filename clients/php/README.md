@@ -1,6 +1,8 @@
 # HashCheck for PHP
 
-[Русский](README.ru.md) · [Quick start](../../docs/quick-start.md)
+**English** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [한국어](README.ko.md)
+
+[Quick start](../../docs/quick-start.md)
 
 Use PHP 8.1 or later with the cURL extension. No Composer packages are required. Run these commands here with your own file or directory.
 

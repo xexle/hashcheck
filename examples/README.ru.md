@@ -1,6 +1,8 @@
 # Примеры интеграции
 
-[Главная](../README.ru.md) · [English](README.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский** · [한국어](README.ko.md)
+
+[Главная](../README.ru.md)
 
 ## Очередь для модератора
 
@@ -10,7 +12,7 @@
 python3 examples/review.py ./uploads
 ```
 
-[Скрипт](review.py) использует [клиент Python](../clients/python/) и выводит отдельную строку JSON для каждого совпадения. Пример с вымышленными данными выглядит так.
+[Скрипт](review.py) использует [клиент Python](../clients/python/README.ru.md) и выводит отдельную строку JSON для каждого совпадения. Пример с вымышленными данными выглядит так.
 
 ```json
 {"path": "uploads/sample.bin", "review_source": "user_reported"}
@@ -31,4 +33,4 @@ for result in HashCheck().check_hashes(digests).values():
     print(result.source)
 ```
 
-Оба примера используют публичный сервис. Между запросами с одного IP выдерживайте десять секунд. Для работы без обращения к сервису подходят [локальные тесты](../CONTRIBUTING.md).
+Оба примера используют публичный сервис. Между запросами с одного IP выдерживайте десять секунд. Для работы без обращения к сервису подходят [локальные тесты](../CONTRIBUTING.ru.md).

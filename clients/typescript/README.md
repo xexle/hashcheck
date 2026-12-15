@@ -1,6 +1,8 @@
 # HashCheck for TypeScript
 
-[Русский](README.ru.md) · [Quick start](../../docs/quick-start.md)
+**English** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [한국어](README.ko.md)
+
+[Quick start](../../docs/quick-start.md)
 
 Use Node.js 24.3 or later with native TypeScript support. Keep this directory next to [javascript](../javascript/) so both clients share the same transport, validation and file handling. No build step or runtime packages are needed.
 

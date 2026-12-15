@@ -1,6 +1,8 @@
 # Trusted validators
 
-[Home](../README.md) · [Русский](ru/validators.md) · [Eligibility](https://hashcheck.xexle.com/validators)
+**English** · [简体中文](zh-CN/validators.md) · [Español](es/validators.md) · [Português](pt-BR/validators.md) · [Deutsch](de/validators.md) · [Français](fr/validators.md) · [Русский](ru/validators.md) · [한국어](ko/validators.md)
+
+[Home](../README.md) · [Eligibility](https://hashcheck.xexle.com/validators)
 
 A validator is an approved submitter. Contact [Xexle support](https://xexle.com/contact) to apply. Explain your organization, purpose, data rights and expected volume. Never send a credential in your application. Public lookup requires no token.
 

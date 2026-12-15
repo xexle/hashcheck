@@ -1,8 +1,10 @@
 # Rust
 
-[English](README.md) · [Быстрый старт](../../docs/ru/quick-start.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский** · [한국어](README.ko.md)
 
-Нужны стабильный Rust и Cargo. При первой сборке Cargo скачивает зависимости. В другом проекте добавьте `xexle-hashcheck = { path = "../hashcheck/clients/rust" }` в раздел `[dependencies]` файла Cargo.toml. Подставьте свой относительный путь.
+[Быстрый старт](../../docs/ru/quick-start.md)
+
+Нужны стабильный Rust и Cargo. При первой сборке Cargo скачивает зависимости с crates.io. В другом проекте добавьте `xexle-hashcheck = { path = "../hashcheck/clients/rust" }` в раздел `[dependencies]` файла Cargo.toml. Подставьте свой относительный путь.
 
 ## Запуск из этой папки
 
@@ -14,7 +16,9 @@ cargo run --locked -- file ./example.bin
 cargo run --locked -- dir ./samples
 ```
 
-Результат — объект JSON с [кодами источников](../../docs/ru/response-codes.md). При ошибке клиент завершает работу с ненулевым кодом. Выдерживайте [паузу 10 секунд](../../docs/ru/limits.md) между вызовами с одного IP.
+Результат — объект JSON с [кодами источников](../../docs/ru/response-codes.md). В режиме `hash` ключами служат хеши в нижнем регистре, в режимах `file` и `dir` — пути к файлам. При ошибке клиент выводит сообщение в stderr и завершает работу с ненулевым кодом.
+
+Клиент отправляет только хеши SHA-256, до 100 разных значений за запрос. Между пакетами он ждёт 10 секунд. Выдерживайте [такую же паузу](../../docs/ru/limits.md) между вызовами с одного IP.
 
 ## Пример интеграции
 
@@ -30,4 +34,4 @@ fn main() -> Result<()> {
 }
 ```
 
-Функция `hash_file(path)` вычисляет хеш локально. Метод `client.check_hashes` возвращает коды по хешам, а `client.check_directory` — по путям в UTF-8. Вызовы синхронные.
+Функция `hash_file(path)` вычисляет хеш локально. Метод `client.check_hashes` возвращает коды по хешам, а `client.check_directory` — по путям в UTF-8. Вызовы синхронные. Обрабатывайте ошибки через `Result`.

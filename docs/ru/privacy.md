@@ -1,6 +1,8 @@
 # Какие данные передаются
 
-[Главная](../../README.ru.md) · [English](../privacy.md) · [Условия использования](https://hashcheck.xexle.com/terms?lang=ru)
+[English](../privacy.md) · [简体中文](../zh-CN/privacy.md) · [Español](../es/privacy.md) · [Português](../pt-BR/privacy.md) · [Deutsch](../de/privacy.md) · [Français](../fr/privacy.md) · **Русский** · [한국어](../ko/privacy.md)
+
+[Главная](../../README.ru.md) · [Условия использования](https://hashcheck.xexle.com/terms?lang=ru)
 
 Клиенты читают файл локально, чтобы вычислить SHA-256. При проверке по HTTPS передаются хеши и параметр `include_missing`. Содержимое, имена и пути остаются на устройстве. Сервис видит обычные сетевые данные, включая IP-адрес.
 

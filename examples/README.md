@@ -1,6 +1,8 @@
 # Integration examples
 
-[Home](../README.md) · [Русский](README.ru.md)
+**English** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [한국어](README.ko.md)
+
+[Home](../README.md)
 
 ## Review incoming files
 
@@ -10,7 +12,7 @@ From the repository root, replace `./uploads` with a local directory you are all
 python3 examples/review.py ./uploads
 ```
 
-[review.py](review.py) uses the [Python client](../clients/python/) and emits one JSON line for each match. Example output with invented file names and results follows.
+[review.py](review.py) uses the [Python client](../clients/python/README.md) and emits one JSON line for each match. Example output with invented file names and results follows.
 
 ```json
 {"path": "uploads/sample.bin", "review_source": "user_reported"}

@@ -1,6 +1,8 @@
 # Go
 
-[English](README.md) · [Быстрый старт](../../docs/ru/quick-start.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский** · [한국어](README.ko.md)
+
+[Быстрый старт](../../docs/ru/quick-start.md)
 
 Нужен Go 1.22 или новее. Используется только стандартная библиотека. Из этого модуля импортируйте `xexle/hashcheck`. В другом проекте скопируйте [hashcheck.go](hashcheck.go) в отдельный пакет и скорректируйте путь импорта.
 
@@ -14,7 +16,9 @@ go run ./cmd/hashcheck file ./example.bin
 go run ./cmd/hashcheck dir ./samples
 ```
 
-Результат — объект JSON с [кодами источников](../../docs/ru/response-codes.md). При ошибке клиент завершает работу с ненулевым кодом. Выдерживайте [паузу 10 секунд](../../docs/ru/limits.md) между вызовами с одного IP.
+Результат — объект JSON с [кодами источников](../../docs/ru/response-codes.md). В режиме `hash` ключами служат хеши в нижнем регистре, в режимах `file` и `dir` — пути к файлам. При ошибке клиент выводит сообщение в stderr и завершает работу с ненулевым кодом.
+
+Клиент отправляет только хеши SHA-256, до 100 разных значений за запрос. Между пакетами он ждёт 10 секунд. Выдерживайте [такую же паузу](../../docs/ru/limits.md) между вызовами с одного IP.
 
 ## Пример интеграции
 

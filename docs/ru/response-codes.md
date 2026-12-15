@@ -1,6 +1,8 @@
 # Как читать совпадения
 
-[Главная](../../README.ru.md) · [English](../response-codes.md) · [API](api.md)
+[English](../response-codes.md) · [简体中文](../zh-CN/response-codes.md) · [Español](../es/response-codes.md) · [Português](../pt-BR/response-codes.md) · [Deutsch](../de/response-codes.md) · [Français](../fr/response-codes.md) · **Русский** · [한국어](../ko/response-codes.md)
+
+[Главная](../../README.ru.md) · [API](api.md)
 
 Сервис сравнивает SHA-256 точного содержимого файла. Код показывает, откуда появилась запись.
 

@@ -1,6 +1,8 @@
 # Request limits
 
-[Home](../README.md) · [Русский](ru/limits.md) · [Current service limits](https://hashcheck.xexle.com/api)
+**English** · [简体中文](zh-CN/limits.md) · [Español](es/limits.md) · [Português](pt-BR/limits.md) · [Deutsch](de/limits.md) · [Français](fr/limits.md) · [Русский](ru/limits.md) · [한국어](ko/limits.md)
+
+[Home](../README.md) · [Current service limits](https://hashcheck.xexle.com/api)
 
 | Operation | Valid hashes per request | Minimum interval |
 | --- | ---: | --- |

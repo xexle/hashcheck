@@ -1,6 +1,8 @@
 # Lookup API
 
-[Home](../README.md) · [Русский](ru/api.md) · [OpenAPI](../openapi/openapi.yaml) · [Service documentation](https://hashcheck.xexle.com/api)
+**English** · [简体中文](zh-CN/api.md) · [Español](es/api.md) · [Português](pt-BR/api.md) · [Deutsch](de/api.md) · [Français](fr/api.md) · [Русский](ru/api.md) · [한국어](ko/api.md)
+
+[Home](../README.md) · [OpenAPI](../openapi/openapi.yaml) · [Service documentation](https://hashcheck.xexle.com/api)
 
 Use `https://hashcheck.xexle.com/api/check`. Public lookup is free. It accepts GET query parameters or POST form fields without authentication. Prefer POST to keep hashes out of URLs. Send a form rather than a JSON body.
 

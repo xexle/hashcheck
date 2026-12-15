@@ -1,6 +1,8 @@
 # Instructions for an AI coding assistant
 
-[Home](../README.md) · [Русский](integration.ru.md)
+**English** · [简体中文](integration.zh-CN.md) · [Español](integration.es.md) · [Português](integration.pt-BR.md) · [Deutsch](integration.de.md) · [Français](integration.fr.md) · [Русский](integration.ru.md) · [한국어](integration.ko.md)
+
+[Home](../README.md)
 
 Use this brief when adding a read-only HashCheck integration to an application.
 

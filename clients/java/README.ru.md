@@ -1,8 +1,10 @@
 # Java
 
-[English](README.md) · [Быстрый старт](../../docs/ru/quick-start.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский** · [한국어](README.ko.md)
 
-Нужен JDK 17 или новее. На macOS или Linux выполните `sh build.sh`. Скрипт скачает Gson 2.13.2 из Maven Central, проверит SHA-256 с помощью shasum и скомпилирует клиент.
+[Быстрый старт](../../docs/ru/quick-start.md)
+
+Нужен JDK 17 или новее. На macOS или Linux выполните `sh build.sh`. Скрипт скачает через curl Gson 2.13.2 из Maven Central, проверит SHA-256 с помощью shasum и скомпилирует клиент.
 
 ## Запуск из этой папки
 
@@ -14,7 +16,9 @@ java -cp build:build/gson.jar com.xexle.hashcheck.HashCheck file ./example.bin
 java -cp build:build/gson.jar com.xexle.hashcheck.HashCheck dir ./samples
 ```
 
-Результат — объект JSON с [кодами источников](../../docs/ru/response-codes.md). При ошибке клиент завершает работу с ненулевым кодом. Выдерживайте [паузу 10 секунд](../../docs/ru/limits.md) между вызовами с одного IP.
+Результат — объект JSON с [кодами источников](../../docs/ru/response-codes.md). В режиме `hash` ключами служат хеши в нижнем регистре, в режимах `file` и `dir` — пути к файлам. При ошибке клиент выводит сообщение в stderr и завершает работу с ненулевым кодом.
+
+Клиент отправляет только хеши SHA-256, до 100 разных значений за запрос. Между пакетами он ждёт 10 секунд. Выдерживайте [такую же паузу](../../docs/ru/limits.md) между вызовами с одного IP.
 
 ## Пример интеграции
 
@@ -31,4 +35,4 @@ class Example {
 }
 ```
 
-Для интеграции скопируйте [HashCheck.java](HashCheck.java) в пакет `com.xexle.hashcheck` и добавьте зависимость `com.google.code.gson:gson:2.13.2`. Метод `HashCheck.hashFile` вычисляет хеш локально. Методы `checkHashes` и `checkDirectory` возвращают коды по хешам и путям соответственно.
+Для интеграции скопируйте [HashCheck.java](HashCheck.java) в пакет `com.xexle.hashcheck` и добавьте зависимость `com.google.code.gson:gson:2.13.2`. Метод `HashCheck.hashFile` вычисляет хеш локально. Методы `checkHashes` и `checkDirectory` возвращают коды по хешам и путям соответственно. При исключении считайте проверку неудавшейся.

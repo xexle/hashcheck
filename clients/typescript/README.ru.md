@@ -1,8 +1,10 @@
 # TypeScript для Node.js
 
-[English](README.md) · [Быстрый старт](../../docs/ru/quick-start.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский** · [한국어](README.ko.md)
 
-Нужен Node.js 24.3 или новее с поддержкой TypeScript. Оставьте рядом каталог [javascript](../javascript/README.ru.md). Оба клиента используют общие функции работы с файлами и сетью. Сборка не требуется.
+[Быстрый старт](../../docs/ru/quick-start.md)
+
+Нужен Node.js 24.3 или новее с поддержкой TypeScript. Оставьте рядом каталог [javascript](../javascript/README.ru.md). Оба клиента используют общие функции проверки входных данных, работы с файлами и сетью. Сборка и дополнительные пакеты не требуются.
 
 ## Запуск из этой папки
 
@@ -14,7 +16,9 @@ node cli.mts file ./example.bin
 node cli.mts dir ./uploads
 ```
 
-Результат — объект JSON с [кодами источников](../../docs/ru/response-codes.md). При ошибке клиент завершает работу с ненулевым кодом. Выдерживайте [паузу 10 секунд](../../docs/ru/limits.md) между вызовами с одного IP.
+Результат — объект JSON с [кодами источников](../../docs/ru/response-codes.md). В режиме `hash` ключами служат хеши в нижнем регистре, в режимах `file` и `dir` — пути к файлам. При ошибке клиент выводит сообщение в stderr и завершает работу с ненулевым кодом.
+
+Клиент отправляет только хеши SHA-256, до 100 разных значений за запрос. Между пакетами он ждёт 10 секунд. Выдерживайте [такую же паузу](../../docs/ru/limits.md) между вызовами с одного IP.
 
 ## Пример интеграции
 
@@ -26,7 +30,7 @@ const result: FileResult = await client.inspectFile("./example.bin");
 console.log(result.path, result.code, result.source);
 ```
 
-Сохраните пример рядом с [hashcheck.mts](hashcheck.mts). Метод `inspectFile` возвращает путь, код и название источника. Для числового кода используйте `checkFile`. Для списков хешей и папок доступны `checkHashes` и `checkDirectory`. При ошибке промис отклоняется.
+Сохраните пример рядом с [hashcheck.mts](hashcheck.mts). Метод `inspectFile` возвращает путь, типизированный код и [название источника](../../docs/ru/response-codes.md). Для числового кода используйте `checkFile`. Для списков хешей и рекурсивной проверки папок доступны `checkHashes` и `checkDirectory`. При ошибке промис отклоняется.
 
 Необязательная проверка типов с установленным TypeScript 5.9 или новее
 

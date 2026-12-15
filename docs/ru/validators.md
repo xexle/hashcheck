@@ -1,6 +1,8 @@
 # Доверенные валидаторы
 
-[Главная](../../README.ru.md) · [English](../validators.md) · [Условия доступа](https://hashcheck.xexle.com/validators?lang=ru)
+[English](../validators.md) · [简体中文](../zh-CN/validators.md) · [Español](../es/validators.md) · [Português](../pt-BR/validators.md) · [Deutsch](../de/validators.md) · [Français](../fr/validators.md) · **Русский** · [한국어](../ko/validators.md)
+
+[Главная](../../README.ru.md) · [Условия доступа](https://hashcheck.xexle.com/validators?lang=ru)
 
 Валидатор — участник, которому Xexle разрешил добавлять записи. Для подачи заявки [свяжитесь с поддержкой](https://xexle.com/contact). Опишите организацию, цель, право на передачу данных и планируемые объёмы. Не прикладывайте секреты к заявке. Для обычной проверки токен не нужен.
 

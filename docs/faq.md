@@ -1,6 +1,8 @@
 # Frequently asked questions
 
-[Home](../README.md) · [Русский](ru/faq.md) · [Service FAQ](https://hashcheck.xexle.com/faq)
+**English** · [简体中文](zh-CN/faq.md) · [Español](es/faq.md) · [Português](pt-BR/faq.md) · [Deutsch](de/faq.md) · [Français](fr/faq.md) · [Русский](ru/faq.md) · [한국어](ko/faq.md)
+
+[Home](../README.md) · [Service FAQ](https://hashcheck.xexle.com/faq)
 
 ## Do I need a key or a paid account?
 

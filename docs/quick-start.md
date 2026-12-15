@@ -1,6 +1,8 @@
 # Quick start
 
-[Home](../README.md) · [Русский](ru/quick-start.md)
+**English** · [简体中文](zh-CN/quick-start.md) · [Español](es/quick-start.md) · [Português](pt-BR/quick-start.md) · [Deutsch](de/quick-start.md) · [Français](fr/quick-start.md) · [Русский](ru/quick-start.md) · [한국어](ko/quick-start.md)
+
+[Home](../README.md)
 
 ## Check one file
 

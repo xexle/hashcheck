@@ -2,9 +2,11 @@
 
 # Xexle HashCheck
 
+**English** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [한국어](README.ko.md)
+
 **Check a file against Xexle’s records without uploading it.** The clients compute SHA-256 locally and send only the digest. Public lookups are free and require no API key.
 
-[Русский](README.ru.md) · [Quick start](docs/quick-start.md) · [API reference](docs/api.md) · [OpenAPI](openapi/openapi.yaml) · [Online lookup](https://hashcheck.xexle.com/)
+[Quick start](docs/quick-start.md) · [API reference](docs/api.md) · [OpenAPI](openapi/openapi.yaml) · [Online lookup](https://hashcheck.xexle.com/)
 
 ## Try one lookup
 
@@ -22,11 +24,11 @@ Each folder contains a library and a command-line example. Pick a language to se
 
 | Client | Requirements | Client | Requirements |
 | --- | --- | --- | --- |
-| [Python](clients/python/) | Python 3.10+ | [Go](clients/go/) | Go 1.22+ |
-| [JavaScript](clients/javascript/) | Node.js 24.3+ | [TypeScript](clients/typescript/) | Node.js 24.3+ |
-| [PHP](clients/php/) | PHP 8.1+, cURL | [C#](clients/csharp/) | .NET 10 |
-| [Java](clients/java/) | JDK 17+, Gson | [Rust](clients/rust/) | Stable Rust, Cargo |
-| [Bash](clients/bash/) | Bash, curl, jq, OpenSSL | [HTTP](docs/api.md) | Any HTTPS client |
+| [Python](clients/python/README.md) | Python 3.10+ | [Go](clients/go/README.md) | Go 1.22+ |
+| [JavaScript](clients/javascript/README.md) | Node.js 24.3+ | [TypeScript](clients/typescript/README.md) | Node.js 24.3+ |
+| [PHP](clients/php/README.md) | PHP 8.1+, cURL | [C#](clients/csharp/README.md) | .NET 10 |
+| [Java](clients/java/README.md) | JDK 17+, Gson | [Rust](clients/rust/README.md) | Stable Rust, Cargo |
+| [Bash](clients/bash/README.md) | Bash, curl, jq, OpenSSL | [HTTP](docs/api.md) | Any HTTPS client |
 
 For a directory of user uploads, run `dir PATH`. The clients check each distinct digest once, in batches of up to 100, then map results back to the local paths. [Build a review queue](examples/README.md) without deleting or moving files.
 

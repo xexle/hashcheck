@@ -1,6 +1,8 @@
 # Лимиты запросов
 
-[Главная](../../README.ru.md) · [English](../limits.md) · [Лимиты на сайте](https://hashcheck.xexle.com/api?lang=ru)
+[English](../limits.md) · [简体中文](../zh-CN/limits.md) · [Español](../es/limits.md) · [Português](../pt-BR/limits.md) · [Deutsch](../de/limits.md) · [Français](../fr/limits.md) · **Русский** · [한국어](../ko/limits.md)
+
+[Главная](../../README.ru.md) · [Лимиты на сайте](https://hashcheck.xexle.com/api?lang=ru)
 
 | Операция | Хешей за запрос | Минимальный интервал |
 | --- | ---: | --- |

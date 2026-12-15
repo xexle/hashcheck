@@ -2,9 +2,11 @@
 
 # Xexle HashCheck
 
-**Проверьте, есть ли файл в базе Xexle, без загрузки самого файла.** Клиент вычисляет SHA-256 на вашем устройстве и передаёт только хеш. Публичная проверка бесплатна, ключ API не нужен.
+[English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский** · [한국어](README.ko.md)
 
-[English](README.md) · [Быстрый старт](docs/ru/quick-start.md) · [Справочник API](docs/ru/api.md) · [OpenAPI](openapi/openapi.yaml) · [Онлайн-проверка](https://hashcheck.xexle.com/?lang=ru)
+**Узнайте, есть ли хеш в базе Xexle, не загружая сам файл.** Клиент вычисляет SHA-256 на вашем устройстве и передаёт только хеш. Публичная проверка бесплатна, ключ API не нужен.
+
+[Быстрый старт](docs/ru/quick-start.md) · [Справочник API](docs/ru/api.md) · [OpenAPI](openapi/openapi.yaml) · [Онлайн-проверка](https://hashcheck.xexle.com/?lang=ru)
 
 ## Первая проверка
 
@@ -45,6 +47,6 @@ python3 clients/python/xexle_hashcheck.py file README.md
 
 - [Запросы к API](docs/ru/api.md) · [Лимиты](docs/ru/limits.md) · [Примеры](examples/README.ru.md) · [Инструкция для ИИ](ai/integration.ru.md)
 - [Доступ валидатора](docs/ru/validators.md) · [Данные и конфиденциальность](docs/ru/privacy.md) · [Частые вопросы](docs/ru/faq.md) · [Поддержка](https://xexle.com/contact)
-- [Участие в проекте и тесты](CONTRIBUTING.md) · [Безопасность](SECURITY.md) · [История изменений](CHANGELOG.md)
+- [Участие в проекте и тесты](CONTRIBUTING.ru.md) · [Безопасность](SECURITY.ru.md) · [История изменений](CHANGELOG.ru.md)
 
 © 2026 Xexle. [Лицензия MIT](LICENSE) распространяется на клиентский код и документацию. Для работы с сервисом действуют [условия использования](https://hashcheck.xexle.com/terms?lang=ru).
