@@ -1,0 +1,233 @@
+openapi: 3.1.0
+info:
+  title: Xexle HashCheck
+  version: 0.1.0
+  description: |
+    Free, exact SHA-256 lookups. Send digests only, never files.
+    The version identifies this specification. The service uses unversioned paths.
+    Lookup needs no token. Writes require a trusted server and validator approval.
+    The public user form and legacy GET writes are outside this integration profile.
+  termsOfService: https://hashcheck.xexle.com/terms
+  contact:
+    name: Xexle support
+    url: https://xexle.com/contact
+servers:
+  - url: https://hashcheck.xexle.com
+externalDocs:
+  url: https://hashcheck.xexle.com/api
+paths:
+  /api/check:
+    get:
+      operationId: checkHashesByQuery
+      summary: Look up up to 100 SHA-256 digests
+      description: One request every 10 seconds per IP, shared with the form. Prefer POST to keep digests out of URLs.
+      parameters:
+        - in: query
+          name: hashes
+          required: true
+          schema:
+            $ref: '#/components/schemas/LookupHashes'
+        - in: query
+          name: include_missing
+          schema:
+            $ref: '#/components/schemas/IncludeMissing'
+        - in: query
+          name: found_only
+          deprecated: true
+          schema:
+            $ref: '#/components/schemas/FoundOnly'
+      responses:
+        '200':
+          $ref: '#/components/responses/Lookup'
+        default:
+          $ref: '#/components/responses/Failure'
+    post:
+      operationId: checkHashes
+      summary: Check up to 100 digests using a form
+      description: One request every 10 seconds per IP, shared with the online form.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [hashes]
+              properties:
+                hashes:
+                  $ref: '#/components/schemas/LookupHashes'
+                include_missing:
+                  $ref: '#/components/schemas/IncludeMissing'
+                found_only:
+                  $ref: '#/components/schemas/FoundOnly'
+      responses:
+        '200':
+          $ref: '#/components/responses/Lookup'
+        default:
+          $ref: '#/components/responses/Failure'
+  /api/add:
+    post:
+      operationId: submitValidatorHashes
+      summary: Submit records as an approved validator
+      description: |
+        Writes data. Wait at least five seconds between submissions. Never send an
+        empty token, which selects the separate user form workflow.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [hashes, validator]
+              properties:
+                hashes:
+                  type: string
+                  description: 1 to 10000 SHA-256 digests, separated by commas.
+                  pattern: '^[A-Fa-f0-9]{64}(,[A-Fa-f0-9]{64}){0,9999}$'
+                validator:
+                  $ref: '#/components/schemas/ValidatorToken'
+      responses:
+        '200':
+          description: Check status, message and each write result. A partial failure can include successful writes.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        propertyNames:
+                          pattern: '^[a-f0-9]{64}$'
+                        additionalProperties:
+                          type: integer
+                          enum: [0, 1]
+                          description: 1 for a successful write, 0 for a failed write.
+        default:
+          $ref: '#/components/responses/Failure'
+  /api/renew-validator:
+    post:
+      operationId: renewValidator
+      summary: Rotate a validator credential
+      description: Changes credentials. Store the new secret immediately. Do not automatically retry.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [validator]
+              properties:
+                validator:
+                  $ref: '#/components/schemas/ValidatorToken'
+      responses:
+        '200':
+          description: A successful rotation returns a one-time credential. Inspect old_key_removed.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          validator:
+                            type: string
+                            format: password
+                            description: New credential. Do not log this response.
+                          key:
+                            type: string
+                            pattern: '^[a-f0-9]{64}$'
+                            description: SHA-256 fingerprint of the new credential.
+                          old_key_removed:
+                            type: integer
+                            enum: [0, 1]
+                            description: Contact support if the old credential was not removed (0).
+                    if:
+                      properties:
+                        status:
+                          const: true
+                    then:
+                      properties:
+                        data:
+                          required: [validator, key, old_key_removed]
+        default:
+          $ref: '#/components/responses/Failure'
+components:
+  schemas:
+    LookupHashes:
+      type: string
+      description: 1 to 100 comma-separated digests. The server also accepts whitespace and semicolons.
+      pattern: '^[A-Fa-f0-9]{64}(,[A-Fa-f0-9]{64}){0,99}$'
+      example: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+    IncludeMissing:
+      type: string
+      enum: ['0', '1']
+      default: '0'
+      description: Send 1 to include explicit zeroes for missing digests.
+    FoundOnly:
+      type: string
+      deprecated: true
+      enum: ['0', '1']
+      default: '1'
+      description: A value of 0 also enables full results. Prefer include_missing=1.
+    ValidatorToken:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      writeOnly: true
+      format: password
+      description: Active private credential from secure server-side storage.
+    Envelope:
+      type: object
+      required: [status, data]
+      properties:
+        status:
+          type: boolean
+          description: Also check message. A rate limit can return true.
+        message:
+          type: string
+          description: Optional error, warning or wait instruction.
+        data:
+          type: object
+    LookupResult:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          properties:
+            data:
+              type: object
+              propertyNames:
+                pattern: '^[a-f0-9]{64}$'
+              additionalProperties:
+                type: integer
+                enum: [0, 1, 2, 3]
+                description: 0 absent, 1 Xexle list, 2 trusted validator, 3 unverified user report. Priority is 1 then 2 then 3.
+  responses:
+    Lookup:
+      description: Inspect status and message before reading data. Full results must cover every accepted digest.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/LookupResult'
+          examples:
+            full:
+              summary: Illustrative full result
+              value:
+                status: true
+                data:
+                  ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad: 0
+            rateLimited:
+              value:
+                status: true
+                data: {}
+                message: Please wait 7 seconds before the next request.
+            internalError:
+              value:
+                status: false
+                data: {}
+                message: Internal error.
+    Failure:
+      description: HTTP failure. Treat the operation as incomplete.
