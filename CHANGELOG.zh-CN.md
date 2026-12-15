@@ -2,9 +2,11 @@
 
 [English](CHANGELOG.md) · **简体中文** · [Español](CHANGELOG.es.md) · [Português](CHANGELOG.pt-BR.md) · [Deutsch](CHANGELOG.de.md) · [Français](CHANGELOG.fr.md) · [Русский](CHANGELOG.ru.md) · [한국어](CHANGELOG.ko.md)
 
-## main · 2026-12-15
+## 0.1.1 · 2026-12-15
 
-新增简体中文、西班牙语、葡萄牙语、德语、法语和韩语版文档，涵盖全部九个客户端的使用指南。客户端代码与 `v0.1.0` 相同。
+- 项目文档和全部九个客户端的使用指南现已提供八种语言版本。
+- README 新增了社交网络、文件托管服务和即时通信应用的内容审核示例，并说明了 API 请求限制和查询结果的含义。
+- 九个客户端的代码和行为以及 API 接口约定均与 `v0.1.0` 一致。
 
 ## 0.1.0 · 2026-12-15
 

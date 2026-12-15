@@ -2,9 +2,11 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md) · [Español](CHANGELOG.es.md) · **Português** · [Deutsch](CHANGELOG.de.md) · [Français](CHANGELOG.fr.md) · [Русский](CHANGELOG.ru.md) · [한국어](CHANGELOG.ko.md)
 
-## main · 2026-12-15
+## 0.1.1 · 2026-12-15
 
-A documentação e os guias dos nove clientes foram traduzidos para chinês, espanhol, português, alemão, francês e coreano. O código dos clientes permanece igual ao da versão `v0.1.0`.
+- A documentação e os guias dos nove clientes agora estão disponíveis em oito idiomas.
+- O README traz novos exemplos de moderação para redes sociais, serviços de hospedagem de arquivos e aplicativos de mensagens. Também explica os limites da API e como interpretar os resultados.
+- O código e o comportamento dos nove clientes e o contrato da API permanecem iguais aos da versão `v0.1.0`.
 
 ## 0.1.0 · 2026-12-15
 

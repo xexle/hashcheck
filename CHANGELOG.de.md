@@ -2,9 +2,11 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md) · [Español](CHANGELOG.es.md) · [Português](CHANGELOG.pt-BR.md) · **Deutsch** · [Français](CHANGELOG.fr.md) · [Русский](CHANGELOG.ru.md) · [한국어](CHANGELOG.ko.md)
 
-## main · 2026-12-15
+## 0.1.1 · 2026-12-15
 
-Die Dokumentation und die Anleitungen für alle neun Clients liegen nun auch auf Chinesisch, Spanisch, Portugiesisch, Deutsch, Französisch und Koreanisch vor. Der Clientcode entspricht weiterhin `v0.1.0`.
+- Die Dokumentation und die Anleitungen für alle neun Clients sind jetzt in acht Sprachen verfügbar.
+- Die README enthält neue Beispiele für die Moderation in sozialen Netzwerken, bei Filehostern und in Messengern. Sie erklärt die Anfragelimits der API und die Bedeutung der Ergebnisse.
+- Code und Verhalten aller neun Clients sowie der API-Vertrag sind gegenüber `v0.1.0` unverändert.
 
 ## 0.1.0 · 2026-12-15
 
